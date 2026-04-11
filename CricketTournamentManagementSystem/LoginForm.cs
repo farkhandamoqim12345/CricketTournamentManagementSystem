@@ -1,8 +1,7 @@
-﻿using CricketTournamentManagementSystem.Database;
-using CricketTournamentManagementSystem.Views;
-using System;
-using System.Data.SqlClient;
+﻿using System;
 using System.Windows.Forms;
+using CricketTournamentManagementSystem.Database;
+using CricketTournamentManagementSystem.Views;
 
 namespace CricketTournamentManagementSystem
 {
@@ -25,7 +24,7 @@ namespace CricketTournamentManagementSystem
 
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
-                lblError.Text = "⚠  Username aur Password dono likhein!";
+                lblError.Text = "⚠  Username aur Password likhein!";
                 lblError.Visible = true;
                 return;
             }
@@ -44,13 +43,11 @@ namespace CricketTournamentManagementSystem
 
                     if (role == "admin")
                     {
-                        Form1 dashboard = new Form1();
-                        dashboard.Show();
+                        new Form1().Show();
                     }
                     else
                     {
-                        UserDashboardForm userDash = new UserDashboardForm();
-                        userDash.Show();
+                        new UserDashboardForm().Show();
                     }
                     this.Hide();
                 }
@@ -59,14 +56,12 @@ namespace CricketTournamentManagementSystem
                     lblError.Text = "✗  Galat Username ya Password!";
                     lblError.Visible = true;
                     txtPassword.Clear();
-                    txtPassword.Focus();
                 }
             }
             catch (Exception ex)
             {
-                lblError.Text = "✗  Database se connect nahi ho saka!";
+                lblError.Text = "✗  DB Error: " + ex.Message;
                 lblError.Visible = true;
-                Console.WriteLine(ex.Message);
             }
         }
 
@@ -77,5 +72,3 @@ namespace CricketTournamentManagementSystem
         }
     }
 }
-
-
