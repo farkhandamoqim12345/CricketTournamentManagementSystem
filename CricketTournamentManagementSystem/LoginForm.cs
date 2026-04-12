@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using CricketTournamentManagementSystem.Database;
 using CricketTournamentManagementSystem.Views;
@@ -14,7 +15,17 @@ namespace CricketTournamentManagementSystem
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
-            this.Text = "Cricket Tournament Manager - Login";
+            this.Text = "Admin Login — Cricket Tournament Manager";
+            try
+            {
+                string imgPath = @"C:\Users\fm\Downloads\stadium.jpeg";
+                if (System.IO.File.Exists(imgPath))
+                {
+                    this.BackgroundImage = Image.FromFile(imgPath);
+                    this.BackgroundImageLayout = ImageLayout.Stretch;
+                }
+            }
+            catch { }
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -24,7 +35,7 @@ namespace CricketTournamentManagementSystem
 
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
-                lblError.Text = "⚠  Username aur Password likhein!";
+                lblError.Text = "⚠  Please enter Username and Password!";
                 lblError.Visible = true;
                 return;
             }
@@ -42,27 +53,32 @@ namespace CricketTournamentManagementSystem
                     SessionManager.Role = role;
 
                     if (role == "admin")
-                    {
                         new Form1().Show();
-                    }
                     else
-                    {
                         new UserDashboardForm().Show();
-                    }
+
                     this.Hide();
                 }
                 else
                 {
-                    lblError.Text = "✗  Galat Username ya Password!";
+                    lblError.Text = "✗  Invalid Username or Password!";
                     lblError.Visible = true;
                     txtPassword.Clear();
+                    txtPassword.Focus();
                 }
             }
             catch (Exception ex)
             {
-                lblError.Text = "✗  DB Error: " + ex.Message;
+                lblError.Text = "✗  Database connection failed!";
                 lblError.Visible = true;
+                Console.WriteLine(ex.Message);
             }
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            new WelcomeForm().Show();
+            this.Close();
         }
 
         private void txtPassword_KeyPress(object sender, KeyPressEventArgs e)

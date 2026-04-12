@@ -1,4 +1,3 @@
-using System;
 using System.Windows.Forms;
 
 namespace CricketTournamentManagementSystem
@@ -9,7 +8,7 @@ namespace CricketTournamentManagementSystem
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new LoginForm()); // LoginForm pehle aayega
+            Application.Run(new WelcomeForm());
         }
     }
 }
