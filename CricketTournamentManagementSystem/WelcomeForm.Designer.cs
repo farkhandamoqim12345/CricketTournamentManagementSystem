@@ -24,12 +24,11 @@
             panelCard.SuspendLayout();
             SuspendLayout();
 
-            // panelCard - center card
+            // panelCard
             panelCard.BackColor = System.Drawing.Color.FromArgb(210, 10, 20, 15);
             panelCard.Size = new System.Drawing.Size(500, 480);
             panelCard.Location = new System.Drawing.Point(150, 75);
 
-            // Ball icon
             var lblBall = new System.Windows.Forms.Label
             {
                 Text = "🏏",
@@ -39,7 +38,6 @@
                 TextAlign = System.Drawing.ContentAlignment.MiddleCenter
             };
 
-            // lblTitle
             lblTitle.Text = "Cricket Tournament";
             lblTitle.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
             lblTitle.ForeColor = System.Drawing.Color.White;
@@ -47,7 +45,6 @@
             lblTitle.Size = new System.Drawing.Size(500, 48);
             lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // lblSubtitle
             lblSubtitle.Text = "Management System";
             lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 12F);
             lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(100, 220, 140);
@@ -55,7 +52,6 @@
             lblSubtitle.Size = new System.Drawing.Size(500, 28);
             lblSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // divider
             var div = new System.Windows.Forms.Label
             {
                 BackColor = System.Drawing.Color.FromArgb(80, 255, 255, 255),
@@ -63,7 +59,6 @@
                 Location = new System.Drawing.Point(40, 168)
             };
 
-            // lblChoose
             lblChoose.Text = "Please select your login type";
             lblChoose.Font = new System.Drawing.Font("Segoe UI", 9F);
             lblChoose.ForeColor = System.Drawing.Color.FromArgb(180, 200, 180);
@@ -71,7 +66,6 @@
             lblChoose.Size = new System.Drawing.Size(500, 22);
             lblChoose.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // btnAdmin
             btnAdmin.Text = "🔑   Login as Admin";
             btnAdmin.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             btnAdmin.BackColor = System.Drawing.Color.FromArgb(20, 140, 80);
@@ -86,7 +80,6 @@
             btnAdmin.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             btnAdmin.Click += btnAdmin_Click;
 
-            // lblAdminDesc
             lblAdminDesc.Text = "Manage Teams, Players, Matches, Schedule & Standings";
             lblAdminDesc.Font = new System.Drawing.Font("Segoe UI", 8F);
             lblAdminDesc.ForeColor = System.Drawing.Color.FromArgb(160, 220, 180);
@@ -94,7 +87,6 @@
             lblAdminDesc.Size = new System.Drawing.Size(420, 18);
             lblAdminDesc.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // btnUser
             btnUser.Text = "👤   View as Guest";
             btnUser.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             btnUser.BackColor = System.Drawing.Color.FromArgb(25, 40, 30);
@@ -111,7 +103,6 @@
             btnUser.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             btnUser.Click += btnUser_Click;
 
-            // lblUserDesc
             lblUserDesc.Text = "View Teams, Players, Schedule, Stats & Standings";
             lblUserDesc.Font = new System.Drawing.Font("Segoe UI", 8F);
             lblUserDesc.ForeColor = System.Drawing.Color.FromArgb(140, 180, 150);
@@ -119,7 +110,6 @@
             lblUserDesc.Size = new System.Drawing.Size(420, 18);
             lblUserDesc.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // Footer
             var lblFooter = new System.Windows.Forms.Label
             {
                 Text = "© 2025 Cricket Tournament Manager  |  All Rights Reserved",
@@ -141,11 +131,10 @@
             panelCard.Controls.Add(lblUserDesc);
             panelCard.Controls.Add(lblFooter);
 
-            // Form settings
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(800, 630);
-            Controls.Add(panelCard);  // panelOverlay nahi — seedha panelCard
+            Controls.Add(panelCard);
             Name = "WelcomeForm";
             Text = "Cricket Tournament Manager";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

@@ -8,6 +8,8 @@ namespace CricketTournamentManagementSystem
 {
     public partial class UserDashboardForm : Form
     {
+        private Image _bgImage;
+
         public UserDashboardForm()
         {
             InitializeComponent();
@@ -16,6 +18,13 @@ namespace CricketTournamentManagementSystem
         private void UserDashboardForm_Load(object sender, EventArgs e)
         {
             this.Text = "Cricket Tournament Manager — Viewer";
+            try
+            {
+                string imgPath = @"C:\Users\fm\Downloads\pitch.jpeg";
+                if (System.IO.File.Exists(imgPath))
+                    _bgImage = Image.FromFile(imgPath);
+            }
+            catch { }
             LoadStats();
             LoadTeams();
             LoadPlayers();
@@ -180,6 +189,12 @@ namespace CricketTournamentManagementSystem
                 }
             }
             catch { }
+        }
+
+        private void panelBg_Paint(object sender, PaintEventArgs e)
+        {
+            if (_bgImage != null)
+                e.Graphics.DrawImage(_bgImage, 0, 0, panelBg.Width, panelBg.Height);
         }
 
         private void btnBack_Click(object sender, EventArgs e)
